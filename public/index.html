@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RAG Tutorial App</title>
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 2rem; }
+      textarea { width: 100%; min-height: 120px; }
+      pre { background: #f6f8fa; padding: 1rem; border-radius: 6px; overflow: auto; }
+      .sources { font-size: 0.9em; color: #333; }
+    </style>
+  </head>
+  <body>
+    <h1>RAG Tutorial</h1>
+
+    <section>
+      <h2>1) Ingest text</h2>
+      <p>Paste any text below and click Ingest. It will be chunked, embedded, and stored in Qdrant.</p>
+      <textarea id="ingestText" placeholder="Paste text here..."></textarea>
+      <button id="ingestBtn">Ingest</button>
+      <div id="ingestStatus"></div>
+    </section>
+
+    <section>
+      <h2>2) Ask a question</h2>
+      <input id="question" placeholder="Ask a question about the ingested text" style="width: 100%; padding: 8px" />
+      <button id="askBtn">Ask</button>
+      <h3>Answer</h3>
+      <pre id="answer"></pre>
+      <div class="sources" id="sources"></div>
+    </section>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
